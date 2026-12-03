@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Olix Unbox | Links, achados e cupons</title>
+  <meta name="description" content="Os produtos que eu testo no Olix Unbox, com link e cupom.">
+  <meta name="theme-color" content="#0A0D0B">
+  <!-- Prévia do link no WhatsApp/Instagram/etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oliveert.github.io/olixunbox/">
+  <meta property="og:title" content="Olix Unbox">
+  <meta property="og:description" content="Os produtos que eu testo, com link e cupom.">
+  <meta property="og:image" content="https://oliveert.github.io/olixunbox/img/logo.jpg">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde: #20D67F;
+      --verde-escuro: #0F7A47;
+      --fundo: #0A0D0B;
+      --card: #121815;
+      --card-2: #18201C;
+      --borda: rgba(255, 255, 255, 0.08);
+      --texto: #EAF5EF;
+      --sutil: #8FA59A;
+      --raio: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(640px 380px at 50% -60px, rgba(32, 214, 127, 0.32), transparent 70%),
+        var(--fundo);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* grade sutil no fundo, lembrando a "caixa" da logo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(32, 214, 127, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(32, 214, 127, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 70% 45% at 50% 0%, #000 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 45% at 50% 0%, #000 20%, transparent 75%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .pagina {
+      position: relative;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 36px 18px 48px;
+    }
+
+    /* ---------- topo ---------- */
+    .compartilhar {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--borda);
+      transition: background .2s, color .2s;
+    }
+    .compartilhar:hover { background: var(--verde); color: #000; }
+    .compartilhar svg { width: 18px; height: 18px; }
+
+    .perfil { text-align: center; padding-top: 8px; }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 0 0 4px var(--fundo), 0 0 0 6px var(--verde), 0 12px 40px rgba(32, 214, 127, 0.35);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .perfil h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .usuario { margin-top: 2px; color: var(--verde); font-weight: 500; }
+    .bio { margin: 10px auto 0; max-width: 320px; color: var(--sutil); font-size: 15px; line-height: 1.45; }
+    .email { display: inline-block; margin-top: 6px; color: var(--sutil); font-size: 14px; }
+    .email:hover { color: var(--texto); }
+
+    .redes { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+    .redes a {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--borda);
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .redes a:hover { background: var(--verde); color: #000; transform: translateY(-2px); }
+    .redes svg { width: 20px; height: 20px; }
+
+    /* ---------- canais ---------- */
+    .canais { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 28px; }
+    .canais:empty { display: none; }
+    .canal {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--raio);
+      background: var(--cor);
+      color: var(--txt);
+      box-shadow: 0 8px 24px -10px var(--cor);
+      transition: transform .15s;
+    }
+    .canal:active { transform: scale(.98); }
+    .canal svg { width: 30px; height: 30px; flex: none; }
+    .canal small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+    .canal strong { display: block; font-size: 18px; line-height: 1.1; }
+
+    /* ---------- títulos de seção ---------- */
+    section { margin-top: 34px; }
+    .titulo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .titulo::before { content: ""; width: 9px; height: 9px; border: 2.5px solid var(--verde); flex: none; }
+    .titulo::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
+
+    /* ---------- botões de loja e cupom ---------- */
+    .lojas { display: flex; flex-direction: column; gap: 6px; }
+    .loja {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--cor);
+      color: var(--txt);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: filter .2s, transform .15s;
+    }
+    .loja:hover { filter: brightness(1.1); }
+    .loja:active { transform: scale(.97); }
+    .loja svg { width: 14px; height: 14px; }
+
+    .cupom {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 8px;
+      border-radius: 8px;
+      border: 1.5px dashed var(--verde);
+      background: rgba(32, 214, 127, 0.1);
+      color: var(--verde);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .cupom svg { width: 13px; height: 13px; }
+    .cupom:active { transform: scale(.97); }
+
+    /* ---------- cards (mais recentes) ---------- */
+    .grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--raio);
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--borda);
+    }
+    .card-img { position: relative; display: block; background: #fff; aspect-ratio: 1; overflow: hidden; }
+    .card-img img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; transition: transform .3s; }
+    .card:hover .card-img img { transform: scale(1.04); }
+    .card-info { display: flex; flex-direction: column; gap: 10px; padding: 12px; flex: 1; }
+    .card-info h3 { font-size: 16px; font-weight: 600; line-height: 1.2; }
+    .card-info .cupom { align-self: flex-start; }
+    .card-info .lojas { margin-top: auto; }
+
+    /* card sozinho na linha: ocupa a largura toda, com foto do lado */
+    .grade > .card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 46% 1fr;
+    }
+    .grade > .card:last-child:nth-child(odd) .card-info { justify-content: center; padding: 16px; }
+    .grade > .card:last-child:nth-child(odd) h3 { font-size: 20px; }
+    .grade > .card:last-child:nth-child(odd) .lojas { margin-top: 4px; }
+
+    /* ---------- categorias ---------- */
+    .cats { display: flex; flex-direction: column; gap: 10px; }
+    .cat {
+      border-radius: var(--raio);
+      background: var(--card);
+      border: 1px solid var(--borda);
+      overflow: hidden;
+    }
+    .cat summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px;
+      height: 56px;
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+    }
+    .cat summary::-webkit-details-marker { display: none; }
+    .cat summary .nome { flex: 1; }
+    .cat summary .qtd {
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(32, 214, 127, 0.14);
+      color: var(--verde);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cat summary svg { width: 18px; height: 18px; color: var(--sutil); transition: transform .25s; }
+    .cat[open] summary svg { transform: rotate(180deg); }
+    .cat[open] summary { border-bottom: 1px solid var(--borda); }
+    .lista { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+
+    .item {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 10px 12px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 16px;
+      background: var(--card-2);
+    }
+    .item-img { width: 68px; height: 68px; border-radius: 12px; background: #fff; padding: 6px; }
+    .item-img img { width: 100%; height: 100%; object-fit: contain; }
+    .item-info { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .item-info h3 { font-size: 16px; font-weight: 600; }
+    .item .lojas { grid-column: 1 / -1; flex-direction: row; }
+    .item .loja { flex: 1; height: 36px; font-size: 13px; }
+
+    /* ---------- rodapé ---------- */
+    footer { margin-top: 40px; text-align: center; color: var(--sutil); font-size: 12px; line-height: 1.6; }
+    footer p + p { margin-top: 8px; opacity: .7; }
+
+    /* ---------- aviso "copiado" ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--verde);
+      color: #000;
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.ativo { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- entrada suave ---------- */
+    .surge { animation: surge .5s both; }
+    @keyframes surge { from { opacity: 0; transform: translateY(10px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .surge { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="pagina">
+    <button class="compartilhar" type="button" aria-label="Compartilhar esta página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
+    </button>
+
+    <header class="perfil" id="perfil"></header>
+    <div class="canais" id="canais"></div>
+
+    <section id="recentes" hidden>
+      <h2 class="titulo">Mais recentes</h2>
+      <div class="grade"></div>
+    </section>
+
+    <section id="categorias" hidden>
+      <h2 class="titulo">Por categoria</h2>
+      <div class="cats"></div>
+    </section>
+
+    <footer>
+      <p>Alguns links são de afiliado: se você comprar por eles, eu ganho uma pequena comissão, sem custo extra pra você. Valeu pelo apoio!</p>
+      <p id="copyright"></p>
+    </footer>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="dados.js"></script>
+  <script>
+    (function () {
+      const D = window.OLIX;
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      const ICONES = {
+        instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
+        tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
+        youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>',
+        x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7 4.2H5l12 16z"/></svg>',
+        twitch: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.3 1.5 2 5.6v15.2h5.2v2.7h2.9l2.7-2.7h4.1l5.5-5.5V1.5H4.3zm16.2 12.9-3.2 3.2h-5l-2.7 2.7v-2.7H5.4V3.4h15.1v11zM17.3 6.9h-1.9v5.6h1.9V6.9zm-5.2 0h-1.9v5.6h1.9V6.9z"/></svg>',
+        email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+        link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+        chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>',
+        telegram: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.4 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.5 1.2 12c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4.4z"/></svg>',
+        seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+        copiar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+        abrir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+      };
+
+      const LOJAS = {
+        shopee:       { nome: "Shopee",        cor: "#EE4D2D", txt: "#fff" },
+        aliexpress:   { nome: "AliExpress",    cor: "#C8102E", txt: "#fff" },
+        amazon:       { nome: "Amazon",        cor: "#FF9900", txt: "#111" },
+        mercadolivre: { nome: "Mercado Livre", cor: "#FFE600", txt: "#2D3277" },
+        kabum:        { nome: "KaBuM!",        cor: "#0060B1", txt: "#fff" },
+        terabyte:     { nome: "Terabyte",      cor: "#1B1B1B", txt: "#fff" },
+        pichau:       { nome: "Pichau",        cor: "#E30613", txt: "#fff" },
+      };
+
+      const CANAIS = {
+        whatsapp: { nome: "WhatsApp", cor: "#25D366", txt: "#05210F", icone: "chat" },
+        telegram: { nome: "Telegram", cor: "#229ED9", txt: "#fff", icone: "telegram" },
+        discord:  { nome: "Discord",  cor: "#5865F2", txt: "#fff", icone: "chat" },
+      };
+
+      const loja = (l) => {
+        const info = LOJAS[l.loja] || { nome: l.loja, cor: "var(--verde)", txt: "#000" };
+        return `<a class="loja" href="${esc(l.url)}" target="_blank" rel="sponsored noopener" style="--cor:${info.cor};--txt:${info.txt}">${esc(info.nome)}${ICONES.seta}</a>`;
+      };
+
+      const cupom = (p) => p.cupom
+        ? `<button class="cupom" type="button" data-cupom="${esc(p.cupom)}" aria-label="Copiar cupom ${esc(p.cupom)}">${ICONES.copiar}${esc(p.cupom)}</button>`
+        : "";
+
+      const primeiroLink = (p) => (p.lojas && p.lojas[0] ? esc(p.lojas[0].url) : "#");
+
+      // ----- perfil -----
+      const P = D.perfil;
+      $("#perfil").innerHTML = `
+        <div class="avatar surge"><img src="${esc(P.foto)}" alt="${esc(P.nome)}"></div>
+        <h1 class="surge" style="animation-delay:.05s">${esc(P.nome)}</h1>
+        <div class="usuario surge" style="animation-delay:.08s">${esc(P.usuario)}</div>
+        ${P.bio ? `<p class="bio surge" style="animation-delay:.1s">${esc(P.bio)}</p>` : ""}
+        ${P.email ? `<a class="email" href="mailto:${esc(P.email)}">${esc(P.email)}</a>` : ""}
+        <nav class="redes surge" style="animation-delay:.12s" aria-label="Redes sociais">
+          ${(D.redes || []).map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(r.tipo)}">${ICONES[r.tipo] || ICONES.link}</a>`).join("")}
+        </nav>`;
+
+      // ----- canais -----
+      $("#canais").innerHTML = (D.canais || []).map((c) => {
+        const info = CANAIS[c.tipo] || { nome: c.tipo, cor: "var(--verde)", txt: "#000", icone: "chat" };
+        return `<a class="canal surge" href="${esc(c.url)}" target="_blank" rel="noopener" style="--cor:${info.cor};--txt:${info.txt}">
+          ${ICONES[info.icone]}
+          <span><small>${esc(c.texto || "Canal de promoções")}</small><strong>${esc(info.nome)}</strong></span>
+        </a>`;
+      }).join("");
+
+      // ----- mais recentes -----
+      const produtos = D.produtos || [];
+      const recentes = produtos.slice(0, D.recentes || 4);
+      if (recentes.length) {
+        $("#recentes").hidden = false;
+        $("#recentes .grade").innerHTML = recentes.map((p, i) => `
+          <article class="card surge" style="animation-delay:${0.15 + i * 0.05}s">
+            <a class="card-img" href="${primeiroLink(p)}" target="_blank" rel="sponsored noopener" aria-label="${esc(p.nome)}">
+              <img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">
+            </a>
+            <div class="card-info">
+              <h3>${esc(p.nome)}</h3>
+              ${cupom(p)}
+              <div class="lojas">${(p.lojas || []).map(loja).join("")}</div>
+            </div>
+          </article>`).join("");
+      }
+
+      // ----- categorias -----
+      const cats = (D.categorias || []).slice();
+      produtos.forEach((p) => {
+        if (!cats.some((c) => c.id === p.categoria)) cats.push({ id: p.categoria, nome: p.categoria, emoji: "📦" });
+      });
+      const comProduto = cats
+        .map((c) => ({ ...c, itens: produtos.filter((p) => p.categoria === c.id) }))
+        .filter((c) => c.itens.length);
+
+      if (comProduto.length) {
+        $("#categorias").hidden = false;
+        $("#categorias .cats").innerHTML = comProduto.map((c) => `
+          <details class="cat">
+            <summary>
+              <span aria-hidden="true">${c.emoji || ""}</span>
+              <span class="nome">${esc(c.nome)}</span>
+              <span class="qtd">${c.itens.length}</span>
+              ${ICONES.abrir}
+            </summary>
+            <div class="lista">
+              ${c.itens.map((p) => `
+                <article class="item">
+                  <a class="item-img" href="${primeiroLink(p)}" target="_blank" rel="sponsored noopener" aria-label="${esc(p.nome)}">
+                    <img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">
+                  </a>
+                  <div class="item-info"><h3>${esc(p.nome)}</h3>${cupom(p)}</div>
+                  <div class="lojas">${(p.lojas || []).map(loja).join("")}</div>
+                </article>`).join("")}
+            </div>
+          </details>`).join("");
+      }
+
+      $("#copyright").textContent = `© ${new Date().getFullYear()} ${P.nome}`;
+
+      // ----- copiar cupom / compartilhar -----
+      const toastEl = $(".toast");
+      let timer;
+      const toast = (msg) => {
+        toastEl.textContent = msg;
+        toastEl.classList.add("ativo");
+        clearTimeout(timer);
+        timer = setTimeout(() => toastEl.classList.remove("ativo"), 1800);
+      };
+
+      const copiar = async (texto) => {
+        try {
+          await navigator.clipboard.writeText(texto);
+        } catch {
+          const t = document.createElement("textarea");
+          t.value = texto;
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          t.remove();
+        }
+      };
+
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest(".cupom");
+        if (!b) return;
+        await copiar(b.dataset.cupom);
+        toast(`Cupom ${b.dataset.cupom} copiado!`);
+      });
+
+      $(".compartilhar").addEventListener("click", async () => {
+        const dados = { title: P.nome, url: location.href };
+        if (navigator.share) {
+          try { await navigator.share(dados); } catch {}
+        } else {
+          await copiar(location.href);
+          toast("Link da página copiado!");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
