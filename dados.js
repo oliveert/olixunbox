@@ -48,6 +48,15 @@ window.OLIX = {
   // cupom: deixe "" se não tiver.
   produtos: [
     {
+      nome: "Controle Bettdow Hall Effect",
+      categoria: "controles",
+      imagem: "img/bettdow-hall-effect.jpg",
+      cupom: "",
+      lojas: [
+        { loja: "shopee", url: "https://s.shopee.com.br/20xWWuI9tQ" },
+      ],
+    },
+    {
       nome: "MonsGeek FUN60 Pro",
       categoria: "teclados",
       imagem: "img/monsgeek-fun60-pro.jpg",
